@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RIFALDI ADVENTURE</title>
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* BODY */
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+}
+
+/* HEADER */
+.header{
+    width:100%;
+    height:120px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    text-align:center;
+    padding-top:25px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    box-shadow:0 4px 20px rgba(0,0,0,0.3);
+}
+
+.judul{
+    font-size:40px;
+    font-weight:bold;
+    letter-spacing:4px;
+    color:#facc15;
+}
+
+.subjudul{
+    margin-top:10px;
+    font-size:16px;
+    color:#cbd5e1;
+}
+
+/* CONTAINER */
+.container{
+    display:flex;
+    min-height:calc(100vh - 180px);
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:250px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(12px);
+    padding:25px;
+    border-right:1px solid rgba(255,255,255,0.1);
+}
+
+/* MENU */
+.menu{
+    padding:18px;
+    margin-bottom:20px;
+    border-radius:18px;
+    text-align:center;
+    font-size:18px;
+    color:white;
+    background:rgba(255,255,255,0.08);
+    cursor:pointer;
+    transition:0.4s;
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+.menu:hover{
+    background:#f59e0b;
+    transform:translateX(8px);
+    box-shadow:0 5px 15px rgba(245,158,11,0.5);
+}
+
+/* CONTENT */
+.content{
+    flex:1;
+    padding:40px;
+}
+
+/* CARD */
+.card{
+    background:rgb(7, 5, 5);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    border:1px solid rgba(93, 14, 14, 0.813);
+    animation:muncul 0.5s;
+    position:relative;
+    overflow:hidden;
+}
+
+/* BACKGROUND KHUSUS HOME */
+#home{
+    background:url('https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+/* OVERLAY */
+#home::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    border-radius:25px;
+}
+
+/* AGAR TEXT DI ATAS OVERLAY */
+#home .title,
+#home .text,
+#home .tempat{
+    position:relative;
+    z-index:2;
+}
+
+/* TITLE */
+.title{
+    font-size:32px;
+    font-weight:bold;
+    margin-bottom:25px;
+    color:#15fadf;
+}
+
+/* TEXT */
+.text{
+    font-size:19px;
+    line-height:35px;
+    color:#ffffff;
+}
+
+/* DESTINASI */
+.tempat{
+    background:rgba(254, 8, 8, 0.1);
+    padding:20px;
+    border-radius:18px;
+    margin-top:20px;
+    border-left:5px solid #fafbfb;
+}
+
+.tempat h3{
+    margin-bottom:10px;
+    color:#15fadf;
+}
+
+/* KONTAK */
+.kontak{
+    background:rgba(255,255,255,0.07);
+    padding:25px;
+    border-radius:18px;
+    line-height:40px;
+    font-size:19px;
+    border-left:5px solid #facc15;
+}
+
+/* FOOTER */
+.footer{
+    width:100%;
+    height:60px;
+    background:rgba(255,255,255,0.05);
+    text-align:center;
+    line-height:60px;
+    border-top:1px solid rgba(255,255,255,0.1);
+}
+
+/* ANIMASI */
+@keyframes muncul{
+
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+
+<script>
+
+function tampilkan(menu){
+
+    document.getElementById("home").style.display="none";
+    document.getElementById("profil").style.display="none";
+    document.getElementById("kontak").style.display="none";
+
+    document.getElementById(menu).style.display="block";
+}
+
+</script>
+
+</head>
+
+<body>
+
+
+<div class="header">
+
+    <div class="judul">
+        RIFALDI ADVENTURE
+    </div>
+
+    <div class="subjudul">
+        Wisata Alam & Pendakian Indonesia
+    </div>
+
+</div>
+
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="menu" onclick="tampilkan('home')">
+             HOME
+        </div>
+
+        <div class="menu" onclick="tampilkan('profil')">
+             PROFIL
+        </div>
+
+        <div class="menu" onclick="tampilkan('kontak')">
+            KONTAK
+        </div>
+
+    </div>
+
+
+    <div class="content">
+
+        <!-- HOME -->
+        <div id="home" class="card">
+
+            <div class="title">
+                Explore The Beauty of Indonesia 
+            </div>
+
+            <div class="text">
+
+                Selamat datang di <b>RIFALDI ADVENTURE</b>. <br><br>
+
+                Kami menyediakan jasa guide wisata dan pendakian
+                ke berbagai tempat indah di Indonesia dengan pengalaman
+                perjalanan yang aman, nyaman, dan seru.
+
+            </div>
+
+            <div class="tempat">
+
+                <h3>Gunung Rinjani - Lombok</h3>
+
+                Pendakian menuju puncak Gunung Rinjani dengan view
+                Danau Segara Anak yang sangat indah dan sunrise terbaik.
+
+            </div>
+
+            <div class="tempat">
+
+                <h3> Gunung Bromo - Jawa Timur</h3>
+
+                Nikmati lautan pasir, sunrise, dan pemandangan gunung
+                yang memukau bersama guide profesional.
+
+            </div>
+
+            <div class="tempat">
+
+                <h3>Camping Adventure</h3>
+
+                Pengalaman camping di alam terbuka dengan fasilitas lengkap
+                dan suasana alam yang menenangkan.
+
+            </div>
+
+        </div>
+
+        <!-- PROFIL -->
+        <div id="profil" class="card" style="display:none;">
+
+            <div class="title">
+                Gunung Rinjani
+            </div>
+
+            <div class="text">
+
+                Gunung Rinjani merupakan salah satu gunung terindah di Indonesia
+                yang terletak di Pulau Lombok, Nusa Tenggara Barat.
+                Gunung ini memiliki ketinggian 3.726 meter di atas permukaan laut
+                dan menjadi destinasi favorit para pendaki.
+                Keindahan Gunung Rinjani terletak pada panorama alamnya yang luar biasa,
+                mulai dari hamparan savana hijau, udara pegunungan yang sejuk,
+                hingga pemandangan matahari terbit yang sangat memukau.
+              
+               </div>
+
+               <br><br>
+            <div class="title">
+
+                Gunung Bromo
+            </div>
+
+            <div class="text">
+
+               Gunung Bromo dikenal sebagai salah satu destinasi wisata alam paling populer di Indonesia. 
+               Terletak di Jawa Timur, gunung ini menawarkan pesona alam yang begitu indah dan memikat para pengunjung. 
+               Dengan ketinggian sekitar 2.329 meter di atas permukaan laut, Gunung Bromo menyuguhkan pemandangan lautan pasir yang luas, kawah yang eksotis, serta suasana pegunungan yang sejuk dan menenangkan. 
+               Keindahan matahari terbit di kawasan Bromo juga menjadi daya tarik utama yang membuat banyak wisatawan ingin kembali berkunjung.
+
+              
+               </div>
+
+        </div>
+
+        <!-- KONTAK -->
+        <div id="kontak" class="card" style="display:none;">
+
+
+            <div class="kontak">
+
+                Nama : Rifaldi Karuby <br>
+
+                NIM : 231011450251 <br>
+
+                Prodi : Teknik Informatika <br>
+
+                 Universitas Pamulang
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    © 2026 - RIFALDI ADVENTURE | EXPLORE NATURE WITH US
+</div>
+
+</body>
+</html>
